@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitar Insumos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #333;
+        }
+
+        .assinatura {
+            color: #888;
+            font-size: 12px;
+        }
+
+        h1 {
+            font-size: 25px;
+            margin: 25px 0 10px;
+        }
+
+        .unidade {
+            color: #aaa;
+            margin-bottom: 25px;
+        }
+
+        .produto {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nome {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .estoque {
+            color: #999;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .controle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .controle button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #444;
+            border-radius: 10px;
+            background: #303030;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .controle button:active {
+            background: #555;
+        }
+
+        .quantidade {
+            min-width: 25px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .enviar {
+            width: 100%;
+            min-height: 55px;
+            padding: 16px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #0000ff;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .enviar:hover {
+            background: #2222cc;
+        }
+
+        .voltar {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .orientacao {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .produto {
+                padding: 13px;
+                gap: 8px;
+            }
+
+            .nome {
+                font-size: 14px;
+            }
+
+            .controle {
+                gap: 7px;
+            }
+
+            .controle button {
+                width: 40px;
+                height: 42px;
+            }
+
+            .quantidade {
+                min-width: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <span class="assinatura">by Gabriel Pereira</span>
+        <a class="voltar" href="/painel">← Voltar ao painel</a>
+    </header>
+
+    <h1>SOLICITAR INSUMOS</h1>
+
+    <p class="unidade">Unidade: {{ unidade }}</p>
+
+    <p class="orientacao">
+        Selecione os produtos que precisam de reposição.
+        Utilize os botões + e − para escolher as quantidades.
+    </p>
+
+    <form method="POST" action="/solicitar">
+
+        {% for produto in produtos %}
+
+        <div class="produto">
+
+            <div>
+                <div class="nome">{{ produto.nome }}</div>
+
+                <div class="estoque">
+                    Estoque atual: {{ produto.quantidade_atual or 0 }}
+                </div>
+            </div>
+
+            <div class="controle">
+
+                <button
+                    type="button"
+                    class="alterar"
+                    data-id="{{ produto.id }}"
+                    data-valor="-1">
+                    −
+                </button>
+
+                <span class="quantidade" id="valor-{{ produto.id }}">0</span>
+
+                <button
+                    type="button"
+                    class="alterar"
+                    data-id="{{ produto.id }}"
+                    data-valor="1">
+                    +
+                </button>
+
+                <input
+                    type="hidden"
+                    name="quantidade_{{ produto.id }}"
+                    id="quantidade-{{ produto.id }}"
+                    value="0">
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+        <button class="enviar" type="submit">
+            ENVIAR SOLICITAÇÃO
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+    document.querySelectorAll(".alterar").forEach(function(botao) {
+
+        botao.addEventListener("click", function() {
+
+            const id = this.dataset.id;
+            const valor = Number(this.dataset.valor);
+
+            const campo = document.getElementById("quantidade-" + id);
+            const exibicao = document.getElementById("valor-" + id);
+
+            let quantidade = Number(campo.value) + valor;
+
+            if (quantidade < 0) {
+                quantidade = 0;
+            }
+
+            campo.value = quantidade;
+            exibicao.textContent = quantidade;
+
+        });
+
+    });
+</script>
+
+</body>
+</html>

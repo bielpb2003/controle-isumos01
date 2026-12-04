@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Controle de Insumos</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            margin-bottom: 25px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 380px;
+            background: #1b1b1b;
+            padding: 30px 24px;
+            border-radius: 14px;
+            border: 1px solid #333;
+            text-align: left;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .descricao {
+            text-align: center;
+            color: #999;
+            margin-bottom: 28px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #101010;
+            color: white;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #101010;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #cccccc;
+        }
+
+        .rodape {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CONTROLE DE INSUMOS</h1>
+        <p class="assinatura">by Gabriel Pereira</p>
+    </header>
+
+    <div class="login-box">
+
+        <h2>Acessar sistema</h2>
+
+        <p class="descricao">
+            Entre com seus dados de acesso
+        </p>
+
+        <form method="POST" action="/login">
+
+            <label for="usuario">Usuário</label>
+            <input
+                type="text"
+                id="usuario"
+                name="usuario"
+                placeholder="Digite seu usuário"
+                autocomplete="username"
+                required
+            >
+
+            <label for="senha">Senha</label>
+            <input
+                type="password"
+                id="senha"
+                name="senha"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">ENTRAR</button>
+
+        </form>
+
+    </div>
+
+    <footer class="rodape">
+        Sistema interno de gerenciamento
+        <br>
+        by Gabriel Pereira
+    </footer>
+
+</body>
+</html>

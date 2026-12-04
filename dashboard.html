@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | Controle de Insumos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        .assinatura {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .sair {
+            color: white;
+            background: #333;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .conteudo {
+            margin-top: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .unidade, .cartao {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .status {
+            color: #aaa;
+        }
+
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .botao {
+            display: block;
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .botao:hover {
+            background: #1d4ed8;
+        }
+
+        .descricao {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>CONTROLE DE INSUMOS</h1>
+            <p class="assinatura">by Gabriel Pereira</p>
+        </div>
+
+        <a class="sair" href="/sair">SAIR</a>
+    </header>
+
+    <main class="conteudo">
+        <h2>Olá, {{ nome }}!</h2>
+        <p>Bem-vindo ao seu painel.</p>
+
+        <div class="unidade">
+            <h2>Unidade</h2>
+            <p>{{ unidade }}</p>
+            <p class="status">Acesso: {{ tipo }}</p>
+        </div>
+
+        <h2>O que deseja acessar?</h2>
+
+        <div class="botoes">
+
+            <div class="cartao">
+                <h3>Produtos</h3>
+                <p class="descricao">Consulte o catálogo de insumos disponíveis.</p>
+                <a class="botao" href="/produtos">ACESSAR PRODUTOS</a>
+            </div>
+
+            <div class="cartao">
+                <h3>Estoque</h3>
+                <p class="descricao">Consulte e atualize as quantidades em estoque.</p>
+                <a class="botao" href="/estoque">ACESSAR ESTOQUE</a>
+            </div>
+
+            {% if tipo != "proprietario" %}
+            <div class="cartao">
+                <h3>Solicitar insumos</h3>
+                <p class="descricao">Selecione os produtos que precisam ser repostos.</p>
+                <a class="botao" href="/solicitar">FAZER SOLICITAÇÃO</a>
+            </div>
+            {% endif %}
+
+            <div class="cartao">
+                <h3>Histórico</h3>
+                <p class="descricao">Acompanhe as solicitações e seus respectivos status.</p>
+                <a class="botao" href="/historico">VER HISTÓRICO</a>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

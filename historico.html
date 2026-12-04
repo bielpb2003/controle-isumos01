@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Solicitações</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #333;
+        }
+
+        .assinatura {
+            color: #888;
+            font-size: 12px;
+        }
+
+        a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-top: 28px;
+        }
+
+        .subtitulo {
+            color: #999;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .pedido {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+        }
+
+        .pedido-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 18px;
+        }
+
+        .numero {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .informacao {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.4;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: #333;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .titulo-produtos {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .produto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #303030;
+        }
+
+        .produto:last-child {
+            border-bottom: none;
+        }
+
+        .nome-produto {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .estoque {
+            color: #999;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .quantidade {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status-form {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #333;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        select {
+            flex: 1;
+            min-width: 150px;
+            padding: 13px;
+            border-radius: 8px;
+            background: #292929;
+            color: white;
+            border: 1px solid #444;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #0000ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:hover {
+            background: #2222cc;
+        }
+
+        .vazio {
+            color: #999;
+            text-align: center;
+            padding: 40px 15px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .pedido {
+                padding: 15px;
+            }
+
+            .pedido-topo {
+                flex-direction: column;
+            }
+
+            .status-form {
+                flex-direction: column;
+            }
+
+            .status-form select,
+            .status-form button {
+                width: 100%;
+                min-height: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <span class="assinatura">by Gabriel Pereira</span>
+        <a href="/painel">← Voltar ao painel</a>
+    </header>
+
+    <h1>HISTÓRICO DE SOLICITAÇÕES</h1>
+
+    <p class="subtitulo">
+        Acompanhe os pedidos de insumos e consulte seus respectivos status.
+    </p>
+
+    {% if solicitacoes %}
+
+        {% for registro in solicitacoes %}
+
+            {% set pedido = registro.solicitacao %}
+
+            <div class="pedido">
+
+                <div class="pedido-topo">
+
+                    <div>
+                        <div class="numero">
+                            Solicitação #{{ pedido.id }}
+                        </div>
+
+                        <div class="informacao">
+                            Unidade: {{ pedido.unidade }}
+                        </div>
+
+                        <div class="informacao">
+                            Funcionário: {{ pedido.nome_funcionario }}
+                        </div>
+
+                        <div class="informacao">
+                            Data: {{ pedido.data_hora }}
+                        </div>
+                    </div>
+
+                    <span class="status">
+                        {{ pedido.status }}
+                    </span>
+
+                </div>
+
+                <div class="titulo-produtos">
+                    <strong>Produtos solicitados</strong>
+                </div>
+
+                {% for item in registro.itens %}
+
+                    <div class="produto">
+
+                        <div>
+                            <div class="nome-produto">
+                                {{ item.nome }}
+                            </div>
+
+                            <div class="estoque">
+                                Estoque no momento do pedido:
+                                {{ item.estoque_no_momento }}
+                            </div>
+                        </div>
+
+                        <div class="quantidade">
+                            Quantidade: {{ item.quantidade_solicitada }}
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+                {% if tipo == "proprietario" %}
+
+                    <form
+                        class="status-form"
+                        method="POST"
+                        action="/solicitacao/{{ pedido.id }}/status"
+                    >
+
+                        <select name="status" required>
+
+                            <option value="Pendente"
+                                {% if pedido.status == "Pendente" %}selected{% endif %}>
+                                Pendente
+                            </option>
+
+                            <option value="Comprado"
+                                {% if pedido.status == "Comprado" %}selected{% endif %}>
+                                Comprado
+                            </option>
+
+                            <option value="Entregue"
+                                {% if pedido.status == "Entregue" %}selected{% endif %}>
+                                Entregue
+                            </option>
+
+                        </select>
+
+                        <button type="submit">
+                            ATUALIZAR STATUS
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="vazio">
+            Nenhuma solicitação encontrada.
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

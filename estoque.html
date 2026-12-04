@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estoque | Controle de Insumos</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #101010;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .pagina {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 18px;
+        }
+
+        h1 {
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .assinatura {
+            color: #888;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        a {
+            color: #aaa;
+            text-decoration: none;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 0;
+        }
+
+        .conteudo {
+            margin-top: 25px;
+        }
+
+        .cartao {
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 18px;
+        }
+
+        .produto {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .produto:last-child {
+            border-bottom: none;
+        }
+
+        .nome {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .detalhe {
+            color: #999;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .campo {
+            width: 100px;
+            min-height: 48px;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 9px;
+            background: #101010;
+            color: white;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .unidade {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #101010;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            min-height: 54px;
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .aviso {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 14px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .cartao {
+                padding: 15px;
+            }
+
+            .produto {
+                gap: 8px;
+            }
+
+            .nome {
+                font-size: 15px;
+            }
+
+            .campo {
+                width: 85px;
+                min-height: 48px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="pagina">
+
+    <header>
+        <div>
+            <h1>CONTROLE DE ESTOQUE</h1>
+            <p class="assinatura">by Gabriel Pereira</p>
+        </div>
+
+        <a href="/sair">SAIR</a>
+    </header>
+
+    <a class="voltar" href="/painel">← Voltar ao painel</a>
+
+    <main class="conteudo">
+
+        <h2>Estoque da unidade</h2>
+
+        <form method="POST" action="/estoque">
+
+            {% if tipo == "proprietario" %}
+
+            <div class="cartao">
+                <label for="unidade">Selecionar unidade</label>
+
+                <select
+                    class="unidade"
+                    id="unidade"
+                    name="unidade"
+                    onchange="window.location.href='/estoque?unidade=' + encodeURIComponent(this.value)"
+                >
+                    {% for nome_unidade in unidades %}
+                    <option
+                        value="{{ nome_unidade }}"
+                        {% if nome_unidade == unidade %}selected{% endif %}
+                    >
+                        {{ nome_unidade }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            {% endif %}
+
+            {% if produtos %}
+
+            <div class="cartao">
+
+                <h3>{{ unidade }}</h3>
+
+                <p class="aviso">
+                    Confira as quantidades disponíveis e atualize o estoque quando necessário.
+                </p>
+
+                {% for produto in produtos %}
+
+                <div class="produto">
+
+                    <div>
+                        <div class="nome">{{ produto.nome }}</div>
+
+                        <div class="detalhe">
+                            {{ produto.unidade_medida or "Unidade não definida" }}
+                        </div>
+                    </div>
+
+                    <input
+                        class="campo"
+                        type="number"
+                        name="estoque_{{ produto.id }}"
+                        min="0"
+                        step="1"
+                        value="{{ produto.quantidade_atual or 0 }}"
+                        required
+                    >
+
+                </div>
+
+                {% endfor %}
+
+                {% if tipo == "proprietario" %}
+                <input type="hidden" name="unidade" value="{{ unidade }}">
+                {% endif %}
+
+                <button type="submit">
+                    SALVAR ESTOQUE
+                </button>
+
+            </div>
+
+            {% endif %}
+
+        </form>
+
+    </main>
+
+</div>
+
+</body>
+</html>

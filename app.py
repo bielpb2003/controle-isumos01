@@ -1,7 +1,8 @@
 import os
-from flask import Flask, render_template, request, redirect, session
 import sqlite3
 from datetime import datetime
+
+from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
@@ -11,7 +12,8 @@ app.secret_key = os.environ.get(
     "chave-local-provisoria-nao-usar-em-producao"
 )
 
-BANCO = "insumos.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+BANCO = os.path.join(BASE_DIR, "insumos.db")
 
 UNIDADES = [
     "Santo Antonio",
@@ -160,6 +162,10 @@ def criar_banco():
 
     conexao.commit()
     conexao.close()
+
+
+# Cria e prepara o banco também quando o Gunicorn importa o aplicativo.
+criar_banco()
 
 
 @app.route("/")
@@ -555,6 +561,5 @@ def sair():
 
 
 if __name__ == "__main__":
-    criar_banco()
     app.run(debug=True)
     
